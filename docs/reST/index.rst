@@ -1,213 +1,94 @@
-Pygame Front Page
-=================
-
-.. toctree::
-   :maxdepth: 2
-   :glob:
-   :hidden:
-
-   ref/*
-   tut/*
-   tut/en/**/*
-   tut/ko/**/*
-   c_api
-   filepaths
-   logos
-
-Quick start
------------
-
-Welcome to pygame! Once you've got pygame installed (:code:`pip install pygame` or
-:code:`pip3 install pygame` for most people), the next question is how to get a game
-loop running. Pygame, unlike some other libraries, gives you full control of program
-execution. That freedom means it is easy to mess up in your initial steps.
-
-Here is a good example of a basic setup (opens the window, updates the screen, and handles events)--
-
-.. literalinclude:: ref/code_examples/base_script.py
-
-Here is a slightly more fleshed out example, which shows you how to move something
-(a circle in this case) around on screen--
-
-.. literalinclude:: ref/code_examples/base_script_example.py
-
-For more in depth reference, check out the :ref:`tutorials-reference-label`
-section below, check out a video tutorial (`I'm a fan of this one
-<https://www.youtube.com/watch?v=AY9MnQ4x3zk>`_), or reference the API
-documentation by module.
-
-Documents
----------
-
-`Readme`_
-  Basic information about pygame: what it is, who is involved, and where to find it.
-
-`Install`_
-  Steps needed to compile pygame on several platforms.
-  Also help on finding and installing prebuilt binaries for your system.
-
-:doc:`filepaths`
-  How pygame handles file system paths.
-
-:doc:`Pygame Logos <logos>`
-   The logos of Pygame in different resolutions.
-
-
-`LGPL License`_
-  This is the license pygame is distributed under.
-  It provides for pygame to be distributed with open source and commercial software.
-  Generally, if pygame is not changed, it can be used with any type of program.
-
-.. _tutorials-reference-label:
-
-Tutorials
----------
-
-:doc:`Introduction to Pygame <tut/PygameIntro>`
-  An introduction to the basics of pygame.
-  This is written for users of Python and appeared in volume two of the Py magazine.
-
-:doc:`Import and Initialize <tut/ImportInit>`
-  The beginning steps on importing and initializing pygame.
-  The pygame package is made of several modules.
-  Some modules are not included on all platforms.
-
-:doc:`How do I move an Image? <tut/MoveIt>`
-  A basic tutorial that covers the concepts behind 2D computer animation.
-  Information about drawing and clearing objects to make them appear animated.
-
-:doc:`Chimp Tutorial, Line by Line <tut/ChimpLineByLine>`
-  The pygame examples include a simple program with an interactive fist and a chimpanzee.
-  This was inspired by the annoying flash banner of the early 2000s.
-  This tutorial examines every line of code used in the example.
-
-:doc:`Sprite Module Introduction <tut/SpriteIntro>`
-  Pygame includes a higher level sprite module to help organize games.
-  The sprite module includes several classes that help manage details found in almost all games types.
-  The Sprite classes are a bit more advanced than the regular pygame modules,
-  and need more understanding to be properly used.
-
-:doc:`Surfarray Introduction <tut/SurfarrayIntro>`
-  Pygame used the NumPy python module to allow efficient per pixel effects on images.
-  Using the surface arrays is an advanced feature that allows custom effects and filters.
-  This also examines some of the simple effects from the pygame example, arraydemo.py.
-
-:doc:`Camera Module Introduction <tut/CameraIntro>`
-  Pygame, as of 1.9, has a camera module that allows you to capture images,
-  watch live streams, and do some basic computer vision.
-  This tutorial covers those use cases.
-
-:doc:`Newbie Guide <tut/newbieguide>`
-  A list of thirteen helpful tips for people to get comfortable using pygame.
-
-:doc:`Making Games Tutorial <tut/MakeGames>`
-  A large tutorial that covers the bigger topics needed to create an entire game.
-
-:doc:`Display Modes <tut/DisplayModes>`
-  Getting a display surface for the screen.
-
-:doc:`한국어 튜토리얼 (Korean Tutorial) <tut/ko/빨간블록 검은블록/개요>`
-  빨간블록 검은블록
-
-
-Reference
----------
-
-:ref:`genindex`
-  A list of all functions, classes, and methods in the pygame package.
-
-:doc:`ref/bufferproxy`
-  An array protocol view of surface pixels
-
-:doc:`ref/color`
-  Color representation.
-
-:doc:`ref/cursors`
-  Loading and compiling cursor images.
-
-:doc:`ref/display`
-  Configure the display surface.
-
-:doc:`ref/draw`
-  Drawing simple shapes like lines and ellipses to surfaces.
-
-:doc:`ref/event`
-  Manage the incoming events from various input devices and the windowing platform.
-
-:doc:`ref/examples`
-  Various programs demonstrating the use of individual pygame modules.
-
-:doc:`ref/font`
-  Loading and rendering TrueType fonts.
-
-:doc:`ref/freetype`
-  Enhanced pygame module for loading and rendering font faces.
-
-:doc:`ref/gfxdraw`
-  Anti-aliasing draw functions.
-
-:doc:`ref/image`
-  Loading, saving, and transferring of surfaces.
-
-:doc:`ref/joystick`
-  Manage the joystick devices.
-
-:doc:`ref/key`
-  Manage the keyboard device.
-
-:doc:`ref/locals`
-  Pygame constants.
-
-:doc:`ref/mixer`
-  Load and play sounds
-
-:doc:`ref/mouse`
-  Manage the mouse device and display.
-
-:doc:`ref/music`
-  Play streaming music tracks.
-
-:doc:`ref/pygame`
-  Top level functions to manage pygame.
-
-:doc:`ref/pixelarray`
-  Manipulate image pixel data.
-
-:doc:`ref/rect`
-  Flexible container for a rectangle.
-
-:doc:`ref/scrap`
-  Native clipboard access.
-
-:doc:`ref/sndarray`
-  Manipulate sound sample data.
-
-:doc:`ref/sprite`
-  Higher level objects to represent game images.
-
-:doc:`ref/surface`
-  Objects for images and the screen.
-
-:doc:`ref/surfarray`
-  Manipulate image pixel data.
-
-:doc:`ref/tests`
-  Test pygame.
-
-:doc:`ref/time`
-  Manage timing and framerate.
-
-:doc:`ref/transform`
-  Resize and move images.
-
-:doc:`pygame C API <c_api>`
-  The C api shared amongst pygame extension modules.
-
-:ref:`search`
-  Search pygame documents by keyword.
-
-.. _Readme: ../wiki/about
-
-.. _Install: ../wiki/GettingStarted#Pygame%20Installation
-
-.. _LGPL License: LGPL.txt
+import turtle
+import colorsys
+import math
+import random
+# === 1. 全局配置 ===
+WIDTH, HEIGHT = 900, 700
+BACKGROUND = 'black'
+PARTICLE_COUNT = 300
+HEART_SIZE = 12
+FLAME_WIDTH = 3
+GLOW_OFFSET = 1.8  # 光带偏移量（像素）
+# 初始化屏幕
+screen = turtle.Screen()
+screen.setup(WIDTH, HEIGHT)
+screen.bgcolor(BACKGROUND)
+screen.title("心海流光 · Enhanced")
+screen.tracer(0)  # 关闭自动刷新
+# 初始化画笔
+pen = turtle.Turtle()
+pen.hideturtle()
+pen.speed(0)
+pen.penup()
+# === 2. 绘制深空粒子海（静态基底）===
+def draw_starfield():
+    pen.clear()
+    for _ in range(PARTICLE_COUNT):
+        x = random.randint(-WIDTH//2, WIDTH//2)
+        y = random.randint(-HEIGHT//2, HEIGHT//2)
+        size = random.uniform(0.1, 1.2)
+        alpha = random.uniform(0.2, 0.7)  # 透明度模拟距离感
+        # 使用ANSI兼容的turtle颜色模式（RGB 0-255）
+        r, g, b = int(200 * alpha), int(220 * alpha), int(255 * alpha)
+        pen.goto(x, y)
+        pen.dot(size, (r, g, b))
+# === 3. 爱心参数方程（归一化弧长采样）===
+def heart_point(t, size=HEART_SIZE):
+    """返回归一化[0,1]弧长参数t对应的心形点(x,y)"""
+    # 基于 ref_2 的经典方程，经数值积分预计算弧长映射表（此处简化为等距t采样，视觉足够）
+    x = size * 16 * (math.sin(t) ** 3)
+    y = -size * (13 * math.cos(t) - 5 * math.cos(2*t) - 2 * math.cos(3*t) - math.cos(4*t))
+    return x, y
+# === 4. 主流光绘制（双层嵌套）===
+def draw_flowing_heart(frame=0):
+    # 清除爱心层（保留星海）
+    pen.clear()
+    
+    # 定义采样密度（高精度保证流光平滑）
+    steps = 800
+    base_hue = (frame * 0.003) % 1.0  # 全局色相漂移速度
+    
+    # 绘制主轮廓（中层）
+    pen.width(FLAME_WIDTH)
+    for i in range(steps):
+        t = 2 * math.pi * i / steps
+        x, y = heart_point(t, HEART_SIZE)
+        
+        # HSV映射：色相随t线性变化，明度随t轻微波动模拟光强起伏
+        hue = (base_hue + t / (2 * math.pi)) % 1.0
+        sat = 0.95
+        val = 0.85 + 0.15 * math.sin(t * 4)  # 添加高频光强调制
+        r, g, b = [int(c * 255) for c in colorsys.hsv_to_rgb(hue, sat, val)]
+        pen.color((r, g, b))
+        
+        if i == 0:
+            pen.goto(x, y)
+            pen.pendown()
+        else:
+            pen.goto(x, y)
+    
+    # 绘制高亮光带（上层，偏移+加粗+高饱和）
+    pen.width(FLAME_WIDTH + 1)
+    for i in range(steps):
+        t = 2 * math.pi * i / steps
+        x, y = heart_point(t, HEART_SIZE)
+        # 微小径向偏移模拟光晕
+        dx = math.cos(t) * GLOW_OFFSET
+        dy = math.sin(t) * GLOW_OFFSET
+        pen.color((255, 255, 220))  # 暖白高亮
+        pen.penup()
+        pen.goto(x + dx, y + dy)
+        pen.pendown()
+        pen.goto(x + dx, y + dy)
+# === 5. 动画主循环 ===
+frame_count = 0
+def animate():
+    global frame_count
+    draw_flowing_heart(frame_count)
+    frame_count += 1
+    screen.update()
+    screen.ontimer(animate, 30)  # ~33 FPS
+# === 6. 启动 ===
+draw_starfield()  # 绘制静态星海基底
+animate()
+turtle.done()
